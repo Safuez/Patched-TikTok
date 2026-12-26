@@ -10,7 +10,7 @@ from urllib.parse import quote
 
 
 # Keep these apps at the top of both the index and download catalog.
-POPULAR_APPS = ('YouTube', 'YouTube Music', 'Facebook', 'Instagram', 'Threads')
+POPULAR_APPS = ('TikTok', 'TikTok Asia')
 
 # App badges from the compact jump index in PR #189 and its follow-ups.
 # Use named Simple Icons logos where available and self-contained pictograms
@@ -381,10 +381,13 @@ def generate_readme(readme, repository):
     index = [
         f'**Jump to an app** ({len(apps)} downloadable apps)',
         '**Popular:**\n\n' + '\n'.join(popular),
-        '**Browse A–Z:** ' + ' · '.join(f'[{letter}](#{anchor})' for letter, anchor in letters.items()),
-        f'**All other app icons (A–Z) · {len(other)}:**\n\n' + '\n'.join(other),
-        f'**Dependency:** {MICROG_LINK} · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)',
     ]
+    if letters:
+        index.append('**Browse A–Z:** ' + ' · '.join(
+            f'[{letter}](#{anchor})' for letter, anchor in letters.items()))
+    if other:
+        index.append(f'**All other app icons (A–Z) · {len(other)}:**\n\n' + '\n'.join(other))
+    index.append(f'**Dependency:** {MICROG_LINK} · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)')
     index.extend((
         '**Quick start:** Choose an app, expand its name, then select a provider (if needed). '
         'Choose a channel if offered, then tap an APK link; use Universal if unsure and available.',
@@ -409,7 +412,7 @@ def generate_readme(readme, repository):
 
 def main():
     parser = argparse.ArgumentParser(description='Refresh the README app catalog and Obtainium badges.')
-    parser.add_argument('--repository', default='FiorenMas/Revanced-And-Revanced-Extended-Non-Root')
+    parser.add_argument('--repository', default='Safuez/Patched-TikTok')
     parser.add_argument('--input', type=Path, default=ROOT / 'README.md')
     destination = parser.add_mutually_exclusive_group()
     destination.add_argument('--output', type=Path)
