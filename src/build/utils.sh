@@ -445,8 +445,12 @@ get_apk() {
 
 	# Preserve the normal APKMirror selection and extraction behavior.
 	if [[ "$source_mode" == "apkmirror" ]]; then
-		_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" "$allow_near_version" "$version_codes"
-		return $?
+		local status=0
+		_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" "$allow_near_version" "$version_codes" || status=$?
+		if [[ "$status" -eq 0 && -n "${GITHUB_OUTPUT:-}" ]]; then
+			printf 'apk_version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+		fi
+		return "$status"
 	fi
 
 	local sources=(apkpure)
@@ -474,6 +478,9 @@ get_apk() {
 
 		# Verify the merged/downloaded APK against the same selected version and architecture.
 		if verify_stock_apk "$apk" "$pkg_name" "$selected_version" "$arch"; then
+			if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+				printf 'apk_version=%s\n' "$selected_version" >> "$GITHUB_OUTPUT"
+			fi
 			return 0
 		fi
 		red_log "[-] Expected $pkg_name version $selected_version ${arch:-} in $apk_name.apk from $source"

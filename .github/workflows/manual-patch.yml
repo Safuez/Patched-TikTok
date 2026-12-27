@@ -71,4 +71,5 @@ jobs:
         if: ${{ !cancelled() && steps.patch.outputs.has_apks == 'true' }}
         uses: ./.github/actions/release
         with:
+          apk_version: ${{ steps.patch.outputs.apk_version }}
           patch_version: ${{ steps.patch.outputs.patch_version }}
