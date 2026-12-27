@@ -3,26 +3,23 @@ runs:
   using: "composite"
   steps:
     - name: Generate release info
+      id: release-info
       shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
-        echo "
-        **This repository is not like any other repository. It does not create new releases; it only releases new files.**
-        **Forget about scrolling whole release page find files. Just read [Readme.md](../main/README.md#app-index) file and select apps you want download.**
-        **Change log** :point_down:
-        [Morphe](https://github.com/MorpheApp/morphe-patches/releases/)
-        [Revanced](https://github.com/revanced/revanced-patches/releases)
-        [Revanced Extended](https://github.com/inotia00/revanced-patches/releases)
-        [Revanced Extended anddea](https://github.com/anddea/revanced-patches/releases)
-        [Revanced Extended for Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/releases)
-        [Revanced Extended For Android 5:](https://github.com/d4n3436/revanced-patches-android5/releases)
-        "> ${{ github.workspace }}-CHANGELOG.txt
+        latest_build=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+          jq -s '[add[] | select(.tag_name | test("^build-[0-9]+$")) | (.tag_name | ltrimstr("build-") | tonumber)] | max // 0')
+        build_number=$((latest_build + 1))
+        printf '[HushFeed patch](https://github.com/SysAdminDoc/HushFeed)\n' > "$GITHUB_WORKSPACE-CHANGELOG.txt"
+        printf 'tag=build-%s\nname=TikTok Build %s\n' "$build_number" "$build_number" >> "$GITHUB_OUTPUT"
     - name: Release
       uses: ncipollo/release-action@v1.21.0
       with:
         artifacts: |
           ./release/*.apk
-        name: Revanced & Revanced Extended
-        tag: all
+        name: ${{ steps.release-info.outputs.name }}
+        tag: ${{ steps.release-info.outputs.tag }}
         bodyFile: ${{ github.workspace }}-CHANGELOG.txt
-        allowUpdates: true
+        allowUpdates: false
         artifactErrorsFailBuild: true

@@ -7,13 +7,9 @@ api_pages() {
     gh api --paginate "$1" | jq -cs 'add // []'
 }
 
-# Fetch the shared output release and all its APK timestamps only once.
+# Fetch all published build APK timestamps only once.
 output_releases=$(api_pages "repos/$repository/releases?per_page=100")
-release_id=$(jq -r '[.[] | select(.tag_name == "all" and .draft == false) | .id] | first // empty' <<< "$output_releases")
-output_assets='[]'
-if [[ -n "$release_id" ]]; then
-    output_assets=$(api_pages "repos/$repository/releases/$release_id/assets?per_page=100")
-fi
+output_assets=$(jq -c '[.[] | select(.draft == false and (.tag_name == "all" or (.tag_name | test("^build-[0-9]+$")))) | .assets[]?]' <<< "$output_releases")
 
 declare -A releases_by_repo
 selected=()
