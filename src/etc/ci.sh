@@ -41,10 +41,9 @@ while IFS= read -r provider; do
     fi
     releases=${releases_by_repo[$repo]}
     case "$mode" in
-        patch-stable|patch-beta)
-            channel=${mode#patch-}
-            if release=$(select_patch_release "$channel" <<< "$releases"); then
-                assets=$(patch_assets "$channel" <<< "$release")
+        patch-stable)
+            if release=$(select_patch_release <<< "$releases"); then
+                assets=$(patch_assets <<< "$release")
                 date1=$(jq -r '[.[] | .updated_at // .created_at // empty] | max // empty' <<< "$assets")
                 published_at=$(jq -r '.published_at' <<< "$release")
                 if [[ $(jq 'length' <<< "$assets") -gt 0 ]]; then
@@ -66,7 +65,7 @@ while IFS= read -r provider; do
         latest)
             # Keep the existing legacy Stable release check for Morphe, Anddea and Piko.
             date1=$(jq -r 'first(.[] | select(.draft == false and .prerelease == false)
-                | .assets[] | select(.name | test("\\.(jar|rvp|mpp|reseam)$")) | .updated_at) // empty' <<< "$releases")
+                | .assets[] | select(.name | test("\\.(jar|rvp|mpp)$")) | .updated_at) // empty' <<< "$releases")
             ;;
         *) echo "Unknown check mode: $mode" >&2; exit 1 ;;
     esac

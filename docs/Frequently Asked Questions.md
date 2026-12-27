@@ -1,17 +1,14 @@
 # Frequently Asked Questions
 
-### Which TikTok builds are available?
+### Which TikTok build is available?
 
-The download index provides Stable and Beta builds for TikTok from Reseam,
-DeRevanced, and icysymmetra. DeRevanced also provides TikTok Asia builds.
-
-### Which stock TikTok APK is used?
-
-TikTok builds use `com.zhiliaoapp.musically`.
-TikTok Asia builds use `com.ss.android.ugc.trill`.
+This repository builds one stable TikTok APK using the latest published
+[HushFeed patch release](https://github.com/SysAdminDoc/HushFeed/releases/latest).
+The latest release supports TikTok package `com.zhiliaoapp.musically`. HushFeed
+v0.90.0 supports TikTok 48.3.3.
 
 ### How do I add a custom TikTok patch selection?
 
-Edit the relevant files under `src/patches/`, or edit the provider options under
-`src/options/`. The active selections are kept for Reseam, DeRevanced, and
-icysymmetra.
+Edit the files under `src/patches/tiktok-hushfeed/` to include or exclude
+patches from HushFeed. The build always downloads the latest stable HushFeed
+patch bundle.

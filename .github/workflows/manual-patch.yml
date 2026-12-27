@@ -7,17 +7,12 @@ on:
   workflow_dispatch:
     inputs:
       org:
-        description: 'Which "Morphe" patches do you want to patch?'
+        description: 'Which TikTok patches do you want to use?'
         required: true
-        default: 'icysymmetra'
+        default: 'HushFeed'
         type: choice
         options:
-          - 'Reseam'
-          - 'Reseam Beta'
-          - 'DeRevanced'
-          - 'DeRevanced Beta'
-          - 'icysymmetra'
-          - 'icysymmetra Beta'
+          - 'HushFeed'
   workflow_call:
     inputs:
       org:
@@ -29,9 +24,6 @@ on:
         type: string
         required: false
         default: '[]'
-    secrets:
-      TDL_BACKUP:
-        required: false
 jobs:
   plan:
     name: Plan patch jobs
@@ -63,7 +55,7 @@ jobs:
       - name: Prepare patch tools and download services
         uses: ./.github/actions/preparing
         with:
-          install_python_deps: ${{ matrix.setup == 'rushiranpise' && 'true' || 'false' }}
+          install_python_deps: 'false'
           install_usque: 'false'
           python_requirements: src/build/helper/ggplay_dl/requirements.txt
       - name: Check GitHub connectivity
@@ -74,7 +66,6 @@ jobs:
         if: steps.check-gh.outputs.internet_error == '0'
         env:
           PATCH_TARGETS: ${{ toJSON(matrix.targets) }}
-          TDL_BACKUP: ''
         run: bash src/build/patch-batch.sh
       - name: Publish successfully built APKs
         if: ${{ !cancelled() && steps.patch.outputs.has_apks == 'true' }}
