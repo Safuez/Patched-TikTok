@@ -1,4 +1,8 @@
 name: Releasing APK files
+inputs:
+  patch_version:
+    description: Published patch release version
+    required: true
 runs:
   using: "composite"
   steps:
@@ -7,11 +11,13 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
+        PATCH_VERSION: ${{ inputs.patch_version }}
       run: |
         latest_build=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
           jq -s '[add[] | select(.tag_name | test("^build-[0-9]+$")) | (.tag_name | ltrimstr("build-") | tonumber)] | max // 0')
         build_number=$((latest_build + 1))
-        printf '[HushFeed patch](https://github.com/SysAdminDoc/HushFeed)\n' > "$GITHUB_WORKSPACE-CHANGELOG.txt"
+        printf 'HushFeed patch version: [%s](https://github.com/SysAdminDoc/HushFeed/releases/tag/%s)\n' \
+          "$PATCH_VERSION" "$PATCH_VERSION" > "$GITHUB_WORKSPACE-CHANGELOG.txt"
         printf 'tag=build-%s\nname=TikTok Build %s\n' "$build_number" "$build_number" >> "$GITHUB_OUTPUT"
     - name: Release
       uses: ncipollo/release-action@v1.21.0

@@ -50,6 +50,9 @@ dl_patch_release() {
     exit 1
   fi
   patch_release_tag=$(jq -er '.tag_name | select(type == "string" and length > 0)' <<< "$release") || exit 1
+  if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+    printf 'patch_version=%s\n' "$patch_release_tag" >> "$GITHUB_OUTPUT"
+  fi
   green_log "[+] $1 (stable): $patch_release_tag"
   while IFS=$'\t' read -r name url; do
     if [[ -s "$name" ]]; then

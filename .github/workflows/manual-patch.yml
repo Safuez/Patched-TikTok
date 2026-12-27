@@ -70,3 +70,5 @@ jobs:
       - name: Publish successfully built APKs
         if: ${{ !cancelled() && steps.patch.outputs.has_apks == 'true' }}
         uses: ./.github/actions/release
+        with:
+          patch_version: ${{ steps.patch.outputs.patch_version }}
