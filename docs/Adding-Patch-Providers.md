@@ -1,8 +1,8 @@
 # Maintaining patch providers
 
 The build catalog (`src/etc/providers.json`) is the common source for manual
-planning and scheduled release checks. Each entry describes a selectable provider
-and channel, its build script, the script arguments and their app labels, and
+planning and scheduled release checks. Each entry describes a selectable provider,
+its build script, the script arguments and their app labels, and
 (optionally) its scheduled release check.
 
 ```mermaid
@@ -26,42 +26,36 @@ flowchart TD
    APKMirror download, call the existing helpers directly. For example:
 
    ```bash
-   get_patches_key "pinterest-browzomje"
-   get_apk "com.pinterest" "pinterest" "apk" || exit 1
-   patch "pinterest" "browzomje"
+   morphe_requirements "SysAdminDoc/HushFeed"
+   get_patches_key "tiktok-hushfeed"
+   get_apk "com.zhiliaoapp.musically" "tiktok" "apk" || exit 1
+   patch "tiktok" "hushfeed"
    ```
 
    `get_apk` detects compatible versions and accepts optional architecture, DPI
    and minimum Android arguments after the APK type. Keep necessary special
-   version selection, split extraction and alternative download sources explicit. For channel-aware Morphe providers,
-   `morphe_requirements <owner/repo>` downloads the CLI and selected patch release.
-4. Update `targets` (argument to display label) in the applicable catalog entries.
+   version selection, split extraction and alternative download sources explicit.
+   `morphe_requirements <owner/repo>` downloads the Morphe CLI and latest stable
+   patch release.
+4. Update `targets` (argument to display label) in the applicable catalog entry.
    Use the empty string as an argument for a script that takes no argument.
    Update `check.assets` with the exact published filenames when the target is
-   scheduled. Include each supported Beta variant; do not add unsupported ones.
-5. Update download links and relevant FAQ entries. Stable and Beta APK naming
-   conventions are intentionally preserved, including older filename layouts.
+   scheduled.
+5. Update download links and relevant FAQ entries.
 
-## Add or change a patch source
+## Current patch source
 
-Add or edit its catalog entries and build script(s). A `check` entry contains the
-repository, release mode (`patch-stable`, `patch-beta`, or legacy `latest`) and
-APK filenames to compare. Omit `check` for manual-only build providers. Omit
-unsupported providers entirely; adding patch selection files alone does not
-activate automation.
-For a stable Codeberg Morphe source, pass its full `https://codeberg.org/OWNER/REPO`
-URL to `morphe_requirements` and use the same URL as `check.repo` with
-`patch-stable`. Both paths use the public latest-release API and require a
-published non-prerelease with a matching `.mpp` asset. The scheduled checker
-also recognizes Forgejo attachment creation timestamps and skips unavailable
-sources with a warning. The manual workflow's static `org` choice list must match
-all catalog `choice` values, and does not need to change when adding an app to
-an existing choice.
+This repository builds only stable TikTok APKs with the latest published
+HushFeed release. `src/build/hushfeed.sh` retrieves the stable `.mpp` bundle from
+`SysAdminDoc/HushFeed`, detects a compatible stock APK version, and applies the
+provider's default patch set. Keep the provider catalog, manual workflow choice,
+APK check filename, patch selection key, and README link synchronized. Do not
+add Beta builds, TikTok Asia, or other patch providers.
 
 The scheduler fetches paginated source releases once per repository and the
-shared `all` release's assets once per run. The planner retains the original
-Stable/Beta batching: compatible single-app targets in groups of up to three;
-other targets run separately with their required setup. Targets are isolated
+shared `all` release's assets once per run. Compatible single-app stable targets
+can be batched in groups of up to three; other targets run separately with their
+required setup. Targets are isolated
 on disk even within a batch. The planner checks the **entire catalog** against
 254 patch jobs, reserving two jobs for the scheduled checker and planner.
 GitHub's documented matrix limit is [256 jobs](https://docs.github.com/en/actions/reference/limits).
@@ -76,13 +70,13 @@ patch bundles, tools and stock APK sources.
 Keep each app in its own `<details>` panel, with an explicit anchor in its visible
 summary and the original app link inside. Copy an existing panel for a new app.
 Keep provider links (standalone bold Markdown links or `####` headings),
-release-channel labels, APK links and any compatibility notes within that panel.
+APK links and any compatibility notes within that panel.
 The generator automatically groups multiple top-level providers into collapsible
 panels and leaves single-provider apps expanded within their app panel. Keep
-Outdated patches and Lite sections separate as before. Add new architecture links to the corresponding channel
-list item; the generator refreshes its Obtainium badge using the documented
+Add new architecture links to the corresponding download list item; the
+generator refreshes its Obtainium badge using the documented
 filenames. For a new download block, use the same list format without a badge;
-the generator adds it. Keep Stable, Beta and other editions separate.
+the generator adds it.
 
 The jump index retains the original app badges in the compact `flat-square`
 style. Popular and other app badges stay visible, and A–Z letter links jump to the

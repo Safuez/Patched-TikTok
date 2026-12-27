@@ -1,91 +1,13 @@
 [
   {
-    "choice": "Reseam",
-    "label": "Reseam Stable",
-    "script": "reseam.sh",
-    "targets": {
-      "3": "TikTok"
-    },
+    "choice": "HushFeed",
+    "label": "HushFeed Stable",
+    "script": "hushfeed.sh",
+    "targets": {"": "TikTok"},
     "check": {
-      "repo": "Reseam/patches",
+      "repo": "SysAdminDoc/HushFeed",
       "mode": "patch-stable",
-      "assets": ["tiktok-reseam.apk"]
-    }
-  },
-  {
-    "choice": "Reseam Beta",
-    "label": "Reseam Beta",
-    "script": "reseam-beta.sh",
-    "targets": {
-      "3": "TikTok"
-    },
-    "check": {
-      "repo": "Reseam/patches",
-      "mode": "patch-beta",
-      "assets": [
-        "tiktok-beta-reseam.apk"
-      ]
-    }
-  },
-  {
-    "choice": "DeRevanced",
-    "label": "DeRevanced Stable",
-    "script": "DeRevanced.sh",
-    "targets": {
-      "10": "TikTok + TikTok Asia"
-    },
-    "check": {
-      "repo": "RookieEnough/De-ReVanced",
-      "mode": "patch-stable",
-      "assets": ["tiktok-derevanced.apk", "tiktok-asia-derevanced.apk"]
-    }
-  },
-  {
-    "choice": "DeRevanced Beta",
-    "label": "DeRevanced Beta",
-    "script": "DeRevanced-beta.sh",
-    "targets": {
-      "10": "TikTok + TikTok Asia"
-    },
-    "check": {
-      "repo": "RookieEnough/De-ReVanced",
-      "mode": "patch-beta",
-      "assets": [
-        "tiktok-beta-derevanced.apk",
-        "tiktok-asia-beta-derevanced.apk"
-      ]
-    }
-  },
-  {
-    "choice": "icysymmetra",
-    "label": "icysymmetra Stable",
-    "script": "icysymmetra.sh",
-    "batch": "stable",
-    "targets": {
-      "": "TikTok"
-    },
-    "check": {
-      "repo": "icysymmetra/tiktok-patches-for-morphe",
-      "mode": "patch-stable",
-      "assets": [
-        "tiktok-icysymmetra.apk"
-      ]
-    }
-  },
-  {
-    "choice": "icysymmetra Beta",
-    "label": "icysymmetra Beta",
-    "script": "icysymmetra-beta.sh",
-    "batch": "beta",
-    "targets": {
-      "": "TikTok"
-    },
-    "check": {
-      "repo": "icysymmetra/tiktok-patches-for-morphe",
-      "mode": "patch-beta",
-      "assets": [
-        "tiktok-beta-icysymmetra.apk"
-      ]
+      "assets": ["tiktok-hushfeed.apk"]
     }
   }
 ]
